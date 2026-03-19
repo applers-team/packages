@@ -7,7 +7,7 @@
   "main": "dist/src",
   "scripts": {
     "publish": "yarn npm publish --access public",
-    "prepublish": "yarn build",
+    "prepack": "yarn build",
     "build": "tsc -b"
   },
   "dependencies": {
