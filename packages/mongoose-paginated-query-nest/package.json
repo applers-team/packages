@@ -1,6 +1,6 @@
 {
   "name": "@applers/mongoose-paginated-query-nest",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "",
   "author": "Can Pekesen <cpekesen@applers.de>",
   "license": "UNLICENSED",
@@ -23,10 +23,12 @@
     "rxjs": "^7.8.1"
   },
   "devDependencies": {
+    "@nestjs/common": "^11.0.0",
     "@types/lodash": "^4.17.0",
     "@types/node": "^22.0.0",
     "prettier": "^3.0.0",
     "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
     "ts-loader": "^9.5.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.0",
