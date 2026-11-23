@@ -1,44 +1,55 @@
 # Applers Packages
 
-## Yarn setup
+All packages are published **publicly to npm** under the `@applers` scope
+(https://www.npmjs.com/org/applers).
 
-First retrieve a personal access token from Gitlab:
-1. https://gitlab.com/-/profile/personal_access_tokens
-2. Name your token name arbitrarily
-3. set an expiration date (default and max is 365 days)
-4. select the `api` scope in order to be able to publish manually and to fetch packages from the repository
+## Installing
 
-### Yarn v1 (classic)
+The packages are public, so consuming projects need no registry configuration
+or token. Just add them as usual:
 
-For yarn 1 we need 2 files in our user folder `~/.npmrc` and `~/.yarnrc`.
-- `.yarnrc` => set up the registry for the scope
-- `.npmrc` => set up the auth token for the registry (yarn 1 accesses the auth token in `.npmrc` file)
-
-`~/.yarnrc`
 ```
-"@applers:registry" "https://gitlab.com/api/v4/projects/47840319/packages/npm/"
+yarn add @applers/auth-magic-link-nest
 ```
 
-`~/.npmrc`
-```
-//gitlab.com/api/v4/projects/47840319/packages/npm/:_authToken="<your access token goes here>"
-```
+## Publishing
 
-### Yarn v2+
+### Token setup
 
-For newer yarn versions we can configure everything in one place. We only require the global `~/.yarnrc.yml` in the user folder.
+Publishing requires an npm access token with write access to the `@applers` packages:
 
-Paste the following configuration for an ["instance-level" setup](https://docs.gitlab.com/ee/user/packages/yarn_repository/#install-from-the-instance-level):
-```
+1. On npmjs.com go to *Access Tokens* → *Generate New Token* → *Granular Access Token*
+2. Grant **Read and write** for the `@applers` packages / organization
+3. Note the expiration date: npm limits the lifetime of write tokens, so the token has to be renewed regularly
+
+Put the token into the global `~/.yarnrc.yml` in your user folder (both entries):
+
+```yaml
+npmRegistries:
+  "https://registry.yarnpkg.com":
+    npmAuthToken: '<your npm token goes here>'
+
 npmScopes:
   applers:
-    npmPublishRegistry: 'https://gitlab.com/api/v4/projects/47840319/packages/npm'
-    npmRegistryServer: 'https://gitlab.com/api/v4/packages/npm'
-    npmAlwaysAuth: true
-    npmAuthToken: '<your access token goes here>'
-
-npmRegistries:
-    //gitlab.com/api/v4/packages/npm:
-      npmAlwaysAuth: true
-      npmAuthToken: '<your access token goes here>'
+    npmAuthToken: '<your npm token goes here>'
 ```
+
+Check the setup with:
+
+```
+yarn npm whoami
+```
+
+It must print your npm user name. `Invalid authentication` means the token is missing, expired or revoked.
+
+### Releasing a new version
+
+All packages share the same version and are bumped together.
+
+1. Commit the changes
+2. Bump the `version` in every `packages/*/package.json` and commit it as `chore: bump all packages to vX.Y.Z`
+3. Run `yarn publish` in the repository root
+
+`yarn publish` runs `yarn npm publish --access public` for every workspace; the `prepack` script builds each package beforehand.
+
+If publishing fails with `404 (Not Found)` on a `PUT` request, the token is usually expired or lacks write access — npm answers unauthorized publishes with 404. Verify with `yarn npm whoami`.
