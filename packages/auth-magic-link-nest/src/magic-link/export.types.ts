@@ -5,6 +5,7 @@ export interface UserProvidedQueryParams {
   callbackUrl: string;
 }
 export interface CreateUserAttributes {
+  /** normalized by the magic link strategy (trimmed + lowercased) */
   email: string;
 }
 

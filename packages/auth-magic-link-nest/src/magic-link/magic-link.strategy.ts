@@ -55,8 +55,13 @@ export class MagicLinkStrategy extends PassportStrategy(Strategy) {
       },
       // this is the first function which is executed
       // the return value is provided to the function above
+      // and is signed into the magic link token, so the email which later
+      // reaches findOrCreateByEmail is the normalized one
       (queryParams: UserProvidedQueryParams): UserProvidedQueryParams => {
-        return { ...queryParams, email: queryParams.email.toLowerCase() };
+        return {
+          ...queryParams,
+          email: queryParams.email.trim().toLowerCase(),
+        };
       },
     );
   }
