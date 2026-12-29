@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Type } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-magic-link';
 import { AuthMagicLinkUtil, UserProvidedQueryParams } from './export.types';
@@ -16,8 +16,12 @@ const queryParamsToExtract: Record<keyof UserProvidedQueryParams, null> = {
 };
 
 // this strategy is executed when calling the "VerifyMagicLinkGuard"
+//
+// "Type<any>" is needed because the typings of @nestjs/passport expect the last
+// constructor argument to be replaced by a "validate" method. This does not work
+// for passport-magic-link, it needs its own "verifyUser" function
 @Injectable()
-export class MagicLinkStrategy extends PassportStrategy(Strategy) {
+export class MagicLinkStrategy extends PassportStrategy(Strategy as Type<any>) {
   constructor(
     @InjectAuthMagicLinkConfig() private config: FullAuthMagicLinkConfig,
     @InjectAuthMagicLinkUtil() private util: AuthMagicLinkUtil,

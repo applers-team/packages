@@ -1,5 +1,9 @@
-import { Injectable, ParseIntPipe, PipeTransform } from '@nestjs/common';
-import { ArgumentMetadata } from '@nestjs/common/interfaces/features/pipe-transform.interface';
+import {
+  ArgumentMetadata,
+  Injectable,
+  ParseIntPipe,
+  PipeTransform,
+} from '@nestjs/common';
 
 const DefaultPage = 1;
 
@@ -19,6 +23,6 @@ export class PaginationPagePipe implements PipeTransform<string> {
       ? await new ParseIntPipe().transform(value, metadata)
       : this.defaultValue;
 
-    return parsedValue <= 0 ? this.defaultValue : parsedValue;
+    return !parsedValue || parsedValue <= 0 ? this.defaultValue : parsedValue;
   }
 }

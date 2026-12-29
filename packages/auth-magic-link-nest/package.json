@@ -11,42 +11,45 @@
     "prepack": "yarn build",
     "build": "tsc -b"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
-    "@golevelup/nestjs-common": "^6.0.0",
-    "@golevelup/nestjs-modules": "^2.0.0",
+    "@golevelup/nestjs-common": "^6.1.0",
+    "@golevelup/nestjs-modules": "^2.1.0",
     "cookie-parser": "^1.4.7",
     "http-status-codes": "^2.3.0",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": "^9.0.3",
     "passport": "^0.7.0",
-    "passport-magic-link": "^2.1.0",
+    "passport-magic-link": "^4.1.0",
     "urijs": "^1.19.11"
   },
   "peerDependencies": {
-    "@nestjs/common": "^11.0.0",
-    "@nestjs/core": "^11.0.0",
-    "@nestjs/jwt": "^11.0.0",
-    "@nestjs/passport": "^11.0.0",
-    "rxjs": "^7.8.1"
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/jwt": "^12.0.0",
+    "@nestjs/passport": "^12.0.0",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0",
-    "@nestjs/common": "^11.0.0",
-    "@nestjs/core": "^11.0.0",
-    "@nestjs/jwt": "^11.0.0",
-    "@nestjs/passport": "^11.0.0",
-    "@nestjs/schematics": "^11.0.0",
-    "@types/cookie-parser": "^1.4.7",
-    "@types/express": "^5.0.0",
-    "@types/jsonwebtoken": "^9.0.7",
-    "@types/node": "^22.0.0",
-    "@types/urijs": "^1.19.25",
-    "prettier": "^3.0.0",
+    "@nestjs/cli": "^12.1.0",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/jwt": "^12.0.6",
+    "@nestjs/passport": "^12.0.3",
+    "@nestjs/schematics": "^12.1.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/urijs": "^1.19.26",
+    "prettier": "^3.10.3",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "ts-essentials": "^10.0.0",
-    "ts-loader": "^9.5.0",
+    "rxjs": "^7.8.2",
+    "ts-essentials": "^10.2.1",
+    "ts-loader": "^9.5.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.7.0",
-    "webpack": "^5.97.0"
+    "typescript": "^6.0.3",
+    "webpack": "^5.114.5"
   }
 }

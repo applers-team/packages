@@ -4,11 +4,10 @@
   ],
   "compilerOptions": {
     "outDir": "dist",
-    "baseUrl": ".",
     "incremental": true,
     "target": "esnext",
     "composite": true,
-    "module": "commonjs",
+    "module": "node20",
     "lib": [
       "dom",
       "ESNext"

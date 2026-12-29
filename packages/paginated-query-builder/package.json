@@ -12,15 +12,15 @@
     "build": "tsc -b"
   },
   "dependencies": {
-    "lodash": "^4.17.21"
+    "lodash": "^4.18.1"
   },
   "devDependencies": {
-    "@types/lodash": "^4.17.0",
-    "@types/node": "^22.0.0",
-    "prettier": "^3.0.0",
-    "ts-loader": "^9.5.0",
+    "@types/lodash": "^4.17.28",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "ts-loader": "^9.5.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.7.0",
-    "webpack": "^5.97.0"
+    "typescript": "^6.0.3",
+    "webpack": "^5.114.5"
   }
 }

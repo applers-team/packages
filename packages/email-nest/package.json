@@ -10,29 +10,31 @@
     "prepack": "yarn build",
     "build": "tsc -b"
   },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "dependencies": {
-    "@golevelup/nestjs-common": "^6.0.0",
-    "@golevelup/nestjs-modules": "^2.0.0",
-    "nodemailer": "^6.9.4"
+    "@golevelup/nestjs-common": "^6.1.0",
+    "@golevelup/nestjs-modules": "^2.1.0",
+    "nodemailer": "^11.4.1"
   },
   "peerDependencies": {
-    "@nestjs/common": "^11.0.0",
-    "@nestjs/core": "^11.0.0",
-    "rxjs": "^7.8.1"
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0",
-    "@nestjs/common": "^11.0.0",
-    "@nestjs/core": "^11.0.0",
-    "@nestjs/schematics": "^11.0.0",
-    "@types/node": "^22.0.0",
-    "@types/nodemailer": "^6.4.9",
-    "prettier": "^3.0.0",
+    "@nestjs/cli": "^12.1.0",
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0",
+    "@nestjs/schematics": "^12.1.0",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "ts-loader": "^9.5.0",
+    "rxjs": "^7.8.2",
+    "ts-loader": "^9.5.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.7.0",
-    "webpack": "^5.97.0"
+    "typescript": "^6.0.3",
+    "webpack": "^5.114.5"
   }
 }

@@ -39,6 +39,10 @@ export function paginatedMongoQuery<ModelType = any, ReturnType = ModelType>(
     {
       page,
       limit: pageSize,
+      // with facets, mongoose-aggregate-paginate-v2 >= 1.1.5 moves every $match
+      // to the start of the pipeline. Filters on populated fields would then be
+      // executed before the $lookup and never find anything
+      useFacet: false,
     },
   ) as Promise<PaginatedQueryResult<ReturnType>>;
 }
